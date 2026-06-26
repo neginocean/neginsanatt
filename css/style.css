@@ -1,0 +1,2809 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Industrial Red */
+
+  --color-punch-red-300: #f07583;
+  --color-punch-red-400: #ec465a;
+  --color-punch-red-600: #b91327;
+  --color-punch-red-700: #8a0f1d;
+
+  --color-shadow-grey-200: #cecaca;
+  --color-shadow-grey-300: #b5b0b0;
+  --color-shadow-grey-400: #9c9696;
+  --color-shadow-grey-500: #837c7c;
+  --color-shadow-grey-600: #696363;
+  --color-shadow-grey-700: #4f4a4a;
+  --color-shadow-grey-800: #353131;
+
+  --primary: #e71830;
+  --secondary: #263645; /* Steel Blue/Gray */
+  --gray: #555;
+  --dark: #121212;
+  --light: #ffffff;
+  --glass: rgba(255, 255, 255, 0.1);
+}
+html {
+  font-size: 62.5%;
+}
+body {
+  font-family: "vazirmatn", sans-serif;
+  line-height: 1;
+  font-weight: 400;
+  background-color: var(--dark);
+  color: var(--light);
+  scroll-behavior: smooth;
+}
+a:link {
+  color: #ededed;
+}
+.title {
+  justify-self: center;
+  border-bottom: #b91327 0.35rem solid;
+  padding-bottom: 0.7rem;
+  width: fit-content;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+  color: #ededed;
+  font-weight: 900;
+}
+
+/*Header section*/
+header {
+  width: 100%;
+  background: #2a2a2ae8;
+  box-shadow: 0 2px 10px rgba(171, 171, 171, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* --- استایل سکشن عملکرد (Performance Section) --- */
+
+.performance-section {
+  padding: 4rem 4rem;
+  margin: 4rem 2rem 9rem 2rem;
+  border-radius: 4rem;
+  background-color: #1c1c1c; /* مشکی عمیق */
+  position: relative;
+  overflow: hidden;
+}
+
+/* افکت نور قرمز در پس زمینه */
+.performance-section::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(
+    circle,
+    rgba(187, 10, 22, 0.292) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+.perf-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr; /* ویدیو بزرگتر */
+  gap: 3rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* --- استایل ویدیو --- */
+.video-wrapper {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid #333;
+  aspect-ratio: 16/9; /* نسبت تصویر استاندارد */
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.video-wrapper:hover {
+  transform: scale(1.02);
+  border-color: #c1121f;
+}
+
+.video-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.7); /* تاریک کردن عکس برای دیده شدن دکمه */
+  transition: filter 0.3s;
+}
+
+.video-wrapper:hover .video-cover {
+  filter: brightness(0.5);
+}
+
+/* دکمه پلی و انیمیشن */
+.play-btn-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.play-btn {
+  width: 80px;
+  height: 80px;
+  background-color: var(--color-punch-red-600);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.video-wrapper:hover .play-btn {
+  transform: scale(1.1);
+  background-color: #fff;
+  color: #c1121f;
+}
+
+.pulse-ring {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid #c1121f;
+  animation: pulse-animation 2s infinite;
+}
+
+@keyframes pulse-animation {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.video-caption {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  color: #fff;
+  font-weight: bold;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 8px 10px;
+  border-radius: 50px;
+  font-size: 0.84rem;
+  backdrop-filter: blur(5px);
+}
+
+/* --- استایل محتوا و آمار --- */
+.perf-title {
+  font-size: 2.5rem;
+  color: #fff;
+  margin-bottom: 1.3rem;
+  line-height: 1.2;
+  font-weight: 900;
+}
+
+.highlight {
+  color: #c1121f;
+  position: relative;
+  display: inline-block;
+}
+
+/* خط زیر کلمه هایلایت */
+.highlight::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  right: 0;
+  width: 100%;
+  height: 8px;
+  background-color: rgba(193, 18, 31, 0.3);
+  z-index: -1;
+}
+
+.perf-desc {
+  color: #b0b0b0;
+  font-size: 1.2rem;
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+
+/* گرید اعداد */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+  border-top: 1px solid #333;
+  padding-top: 30px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+}
+
+.stat-unit {
+  font-size: 1.1rem;
+  color: #c1121f;
+  font-weight: 900;
+  display: block;
+  margin: 0.7rem 0;
+}
+
+.stat-label {
+  font-size: 0.95rem;
+  color: #888;
+}
+
+/* دکمه فلش دار */
+.btn-arrow {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  transition: 0.3s;
+  border-bottom: 2px solid #c1121f;
+  padding-bottom: 5px;
+}
+
+.btn-arrow:hover {
+  color: #c1121f;
+}
+
+.arrow {
+  margin-right: 10px;
+  transition: transform 0.3s;
+}
+
+.btn-arrow:hover .arrow {
+  transform: translateX(-5px); /* حرکت فلش به چپ در RTL */
+}
+
+/* --- ریسپانسیو --- */
+@media (max-width: 992px) {
+  .perf-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr); /* در تبلت هنوز 3 تا باشه */
+  }
+}
+
+@media (max-width: 576px) {
+  .stats-grid {
+    grid-template-columns: 1fr; /* در موبایل زیر هم */
+    gap: 30px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 30px;
+  }
+
+  .perf-title {
+    font-size: 2rem;
+  }
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 1.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+nav {
+  justify-self: center;
+}
+
+/* Menu */
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 3rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 1.3rem;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  text-shadow: 0px 2px 18px rgba(255, 255, 255, 0.6);
+  transform: translateY(-10px);
+}
+
+/* Hamburger */
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #f1f1f1;
+  border-radius: 2px;
+}
+
+/* ===== Mobile ===== */
+
+/* ===== Mobile ===== */
+
+@media (max-width: 768px) {
+  .nav-container {
+    min-height: 7rem;
+  }
+  nav {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 100%;
+    background: #272727e7;
+
+    /* اینا مهمن */
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+
+    flex-direction: column;
+    padding: 0 20px;
+
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 3rem;
+    padding: 2rem 0;
+  }
+
+  nav.active {
+    max-height: 60rem; /* ارتفاع منو */
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+h1 {
+  font-size: 3rem;
+  padding-bottom: 1rem;
+  line-height: 4rem;
+}
+/* h2 {
+  font-size: 1.7rem;
+  font-weight: 400;
+  padding-bottom: 1rem;
+  line-height: 2.5rem;
+} */
+.btn {
+  background: var(--primary);
+  font-size: 1.2rem;
+  color: white;
+  padding: 8px 16px;
+  margin: 0.5rem;
+  text-decoration: none;
+  border-radius: 8px;
+}
+.secondary {
+  background-color: #263646c1;
+}
+.btn:hover {
+  background-color: #c71924;
+  color: #ededed;
+  /* box-shadow: 0px 0px 9px rgba(255, 199, 203, 0.4); */
+  transition: 0.3s ease;
+}
+.secondary:hover {
+  background-color: #39444fcc;
+  transition: 0.3s ease;
+}
+.section-hero {
+  height: 90vh;
+  background:
+    linear-gradient(45deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.4)),
+    url(/img/hero.webp);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1.1rem;
+}
+.section-hero p {
+  font-size: 1.6rem;
+  line-height: 2.8rem;
+  font-weight: 300;
+}
+
+/* --- استایل سکشن زیگزاگ (Creative Process) --- */
+
+.process-zigzag-section {
+  padding: 4rem 1rem;
+  margin: 2rem 0;
+  background-color: #0d0d0d; /* مشکی خیلی تیره */
+  overflow: hidden;
+}
+.zigzag-title {
+  justify-self: center;
+  border-right: #c71b27 4px solid;
+  border-left: #c71b27 4px solid;
+  padding-left: 6px;
+  padding-right: 6px;
+  line-height: 3rem;
+  font-size: 1.6rem;
+}
+
+.timeline-wrapper {
+  position: relative;
+  margin-top: 2rem;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* خط وسط (لوله اتصال) */
+.center-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #333;
+  transform: translateX(-50%);
+  z-index: 0;
+}
+
+/* نوار قرمز متحرک داخل خط (افکت نوری) */
+.center-line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  background: linear-gradient(to bottom, transparent, #c1121f, transparent);
+  animation: flow-line 3s infinite linear;
+}
+
+@keyframes flow-line {
+  0% {
+    top: -30%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+/* ردیف‌های مراحل */
+.timeline-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ردیف معکوس (برای مرحله 2) */
+.reverse-layout {
+  flex-direction: row-reverse;
+}
+
+/* بخش تصویر */
+.timeline-image {
+  width: 45%;
+  position: relative;
+}
+
+.img-frame {
+  position: relative;
+  padding: 10px;
+  border: 1px solid #333;
+  background: #1a1a1a;
+  border-radius: 2px;
+  /* ایجاد گوشه‌های بریده شده (استایل صنعتی) */
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+  transition: transform 0.3s ease;
+}
+
+.timeline-row:hover .img-frame {
+  border-color: #c1121f;
+  transform: scale(1.02);
+}
+
+.real-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: grayscale(20%); /* کمی سیاه و سفید برای حس صنعتی */
+  transition: 0.3s;
+}
+
+.timeline-row:hover .real-img {
+  filter: grayscale(0%); /* رنگی شدن هنگام هاور */
+}
+
+/* بج شماره مرحله */
+.step-badge {
+  position: absolute;
+  top: -15px;
+  right: -15px; /* برای ردیف عادی */
+  width: 50px;
+  height: 50px;
+  background-color: #c1121f;
+  color: white;
+  font-weight: 900;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #0d0d0d;
+  box-shadow: 0 5px 15px rgba(193, 18, 31, 0.4);
+  z-index: 2;
+}
+
+/* تنظیم جای بج برای ردیف معکوس */
+.reverse-layout .img-frame .step-badge {
+  right: auto;
+  left: -15px;
+}
+
+/* بخش متن */
+.timeline-content {
+  width: 45%;
+  background-color: #161616;
+  padding: 30px;
+  border-radius: 10px;
+  border-left: 3px solid #c1121f; /* خط قرمز کنار متن */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+/* فلش اشاره‌گر به سمت خط وسط */
+.timeline-content::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -10px; /* سمت راست باکس (برای ردیف عادی که سمت راست است اشتباه است، باید تنظیم شود) */
+  width: 20px;
+  height: 2px;
+  background: #c1121f;
+}
+
+/* اصلاح فلش‌ها بر اساس جهت */
+.timeline-row:not(.reverse-layout) .timeline-content::before {
+  right: auto;
+  left: -20px; /* فلش سمت چپ باکس */
+  width: 20px; /* طول اتصال به خط وسط */
+}
+
+.reverse-layout .timeline-content {
+  border-left: none;
+  border-right: 3px solid #c1121f;
+}
+
+.reverse-layout .timeline-content::before {
+  left: auto;
+  right: -20px;
+}
+
+.timeline-content h3 {
+  color: #fff;
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.timeline-content p {
+  color: #999;
+  font-size: 1.2rem;
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+
+.tech-list {
+  list-style: none;
+  padding: 0;
+}
+
+.tech-list li {
+  color: #ccc;
+  font-size: 0.96rem;
+  margin-bottom: 5px;
+  opacity: 0.8;
+}
+
+/* --- ریسپانسیو موبایل --- */
+@media (max-width: 768px) {
+  .center-line {
+    right: 0px; /* خط می‌آید سمت راست (در فارسی) یا چپ */
+    transform: none;
+  }
+
+  .timeline-row,
+  .reverse-layout {
+    flex-direction: column; /* زیر هم */
+    align-items: flex-start;
+    margin-right: 1.4rem;
+    margin-left: 1.4rem;
+  }
+
+  .timeline-image,
+  .timeline-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .timeline-image {
+    margin-bottom: 20px;
+  }
+
+  .step-badge {
+    left: -55px !important; /* بج میاد روی خط */
+    right: auto !important;
+    top: 0;
+  }
+
+  .timeline-content::before {
+    display: none; /* حذف خط اتصال افقی در موبایل */
+  }
+
+  .reverse-layout .timeline-content {
+    border-right: none;
+    border-left: 3px solid #c1121f; /* همه مثل هم شوند */
+  }
+}
+/* --- استایل بنر کریپتویی (با تم صنعتی) --- */
+
+.crypto-style-banner {
+  padding: 3rem 0;
+  /* جهت اطمینان از راست چین بودن */
+  direction: rtl;
+}
+
+.banner-box {
+  position: relative;
+
+  /* گرادینت مشکی به زرشکی (مشابه سبز/آبی نمونه اما با رنگ شما) */
+  background: linear-gradient(135deg, #f97d7d 0%, #c01d1df6 40%, #726ef2 100%);
+  border-radius: 25px; /* گوشه‌های گرد مثل نمونه */
+  max-width: 100%;
+  margin: 2rem 12rem;
+  overflow: hidden;
+  padding: 4rem 3rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1); /* خط نازک دور باکس */
+}
+
+/* اشکال نورانی در پس‌زمینه (برای عمق دادن مثل نمونه) */
+.bg-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 0;
+  opacity: 0.4;
+}
+
+.shape-1 {
+  width: 300px;
+  height: 300px;
+  background: #c1121f;
+  top: -100px;
+  right: -100px;
+}
+
+.shape-2 {
+  width: 400px;
+  height: 400px;
+  background: #000;
+  bottom: -100px;
+  left: -100px;
+}
+
+.banner-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr; /* متن فضای بیشتری دارد */
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* --- استایل متون --- */
+.banner-content {
+  text-align: right;
+}
+
+.b-title {
+  color: #fff;
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.highlight {
+  color: #e4dede;
+}
+
+.b-desc {
+  color: #ccc;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 3rem;
+  max-width: 70%;
+}
+
+/* دکمه دور خط (Pill Shape) */
+.b-btn {
+  display: inline-block;
+  padding: 12px 30px;
+  border: 2px solid #fff; /* حاشیه سفید مثل نمونه */
+  border-radius: 50px; /* کپسولی */
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: 0.3s;
+  background: rgba(255, 255, 255, 0.05); /* کمی شیشه‌ای */
+}
+
+.b-btn:hover {
+  background: #fff;
+  color: #5a5ccf;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+/* --- استایل تصویر سه بعدی --- */
+.banner-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px; /* برای افکت سه بعدی */
+}
+
+.floating-img {
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+  animation: float-main 4s ease-in-out infinite; /* انیمیشن شناور */
+}
+
+/* فلش‌های تزئینی (شبیه فلش‌های عکس نمونه) */
+.arrow-3d {
+  position: absolute;
+  font-size: 4rem;
+  color: rgba(255, 255, 255, 0.2);
+  font-weight: bold;
+  z-index: -1;
+}
+
+.arrow-up {
+  top: 0;
+  right: 20px;
+  transform: rotate(-45deg);
+  animation: float-arrow 3s ease-in-out infinite alternate;
+}
+
+.arrow-down {
+  bottom: 0;
+  left: 20px;
+  transform: rotate(135deg);
+  animation: float-arrow 3s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes float-main {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(2deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes float-arrow {
+  0% {
+    transform: translateY(0) rotate(-45deg);
+  }
+  100% {
+    transform: translateY(10px) rotate(-45deg);
+  }
+}
+
+/* --- نقاط پایین (Dots) --- */
+.banner-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 30px;
+  position: relative;
+  z-index: 2;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+}
+
+.dot.active {
+  background-color: #fff;
+  width: 20px; /* نقطه فعال کشیده میشه */
+  border-radius: 10px;
+}
+/* کانتینر نگهدارنده عکس‌ها */
+.slider-wrapper {
+  position: relative;
+  width: 350px; /* عرض ثابت برای جلوگیری از پرش */
+  height: 350px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* انیمیشن شناور روی کل مجموعه اعمال میشه */
+  animation: float-main 4s ease-in-out infinite;
+}
+
+/* استایل عکس‌های اسلایدر */
+.slide-img {
+  position: absolute; /* روی هم افتادن عکس‌ها */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* حفظ نسبت تصویر */
+  opacity: 0; /* در حالت عادی مخفی */
+  transition: opacity 1s ease-in-out; /* نرم شدن تغییر عکس */
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.5));
+}
+
+/* کلاسی که با جاوااسکریپت اضافه میشه */
+.active-img {
+  opacity: 1; /* نمایش عکس فعال */
+  z-index: 10;
+}
+
+/* استایل نقاط (Dots) */
+.banner-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 30px;
+  position: relative;
+  z-index: 5;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.active-dot {
+  background-color: #ffe2e4; /* قرمز برند */
+  width: 30px; /* کشیده شدن نقطه فعال */
+  border-radius: 20px;
+  box-shadow: 0 0 10px rgba(18, 44, 193, 0.46);
+}
+/* --- رسپانسیو موبایل (اصلاح شده) --- */
+@media (max-width: 768px) {
+  /* تنظیمات اسلایدر */
+  .slider-wrapper {
+    max-width: 280px; /* کمی بزرگتر برای دیده شدن بهتر */
+    height: 250px; /* ارتفاع باید مشخص باشد */
+  }
+
+  /* تنظیمات توضیحات */
+  .b-desc {
+    text-align: center;
+    width: 100%;
+    font-size: 1.1rem; /* سایز فونت استاندارد موبایل */
+    color: #f4e1f3;
+    margin-bottom: 25px;
+  }
+
+  /* تنظیمات گرید اصلی */
+  .banner-grid {
+    grid-template-columns: 1fr; /* تک ستون */
+    gap: 30px;
+    justify-content: center;
+  }
+
+  .banner-box {
+    margin: 0 1rem; /* مارجین اضافه حذف شود بهتر است */
+    padding: 30px 20px;
+    max-width: 100%;
+  }
+
+  /* --- بخش مهم: وسط‌چین کردن دکمه و متن --- */
+  .banner-content {
+    display: flex; /* فعال کردن فلکس */
+    flex-direction: column; /* آیتم‌ها زیر هم قرار بگیرند */
+    align-items: center; /* وسط‌چین کردن افقی (شامل دکمه) */
+    text-align: center; /* وسط‌چین کردن متن‌ها */
+    order: 1; /* اول متن بیاید */
+    width: 100%;
+  }
+
+  .banner-visual {
+    order: 2; /* بعد عکس */
+    display: flex;
+    justify-content: center;
+  }
+
+  .b-title {
+    font-size: 1.8rem;
+    text-align: center; /* اطمینان از وسط بودن تیتر */
+  }
+
+  /* اگر دکمه مارجین خاصی دارد، اینجا ریست کنید */
+  .b-btn {
+    margin: 0 auto;
+    width: auto; /* یا 100% اگر میخواهید تمام عرض باشد */
+  }
+
+  .floating-img {
+    max-width: 250px;
+  }
+
+  .arrow-3d {
+    font-size: 2.9rem; /* متناسب با موبایل */
+  }
+}
+
+/* --- استایل‌های سکشن: چرا کاتالیزور خراب می‌شود --- */
+
+.why-fail-section {
+  padding: 4rem 0;
+  margin: 0 1rem;
+  margin-top: 6rem;
+  background-color: #121212; /* پس‌زمینه اصلی مشکی */
+}
+
+/* هدر و توضیحات */
+.fail-header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.title * {
+  justify-self: center;
+  border-bottom: #b91327 0.35rem solid;
+  width: fit-content;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  color: #ededed;
+  font-weight: 900;
+}
+
+.highlight-red {
+  color: var(--primary); /* رنگ قرمز برند */
+}
+
+/* شبکه بندی باکس‌ها (Grid) */
+.fail-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(250px, 1fr)
+  ); /* ریسپانسیو خودکار */
+}
+
+/* استایل کارت‌ها (باکس‌ها) */
+.fail-card {
+  background-color: #1e1e1e; /* طوسی تیره */
+  border: 1px solid #333;
+  border-radius: 2.5rem;
+  padding: 35px 25px;
+  margin: 1rem 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden; /* برای انیمیشن خط پایین */
+}
+
+/* هاور کارت (حرکت موس روی باکس) */
+.fail-card:hover {
+  transform: translateY(-10px); /* حرکت به بالا */
+  border-color: #c1121f;
+  box-shadow: 0 10px 30px rgba(193, 18, 31, 0.15); /* سایه قرمز محو */
+}
+
+/* آیکون‌ها */
+.fail-icon-box {
+  width: 70px;
+  height: 70px;
+  background-color: rgba(193, 18, 31, 0.1); /* قرمز خیلی کم‌رنگ */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px auto;
+  color: #c1121f; /* رنگ آیکون */
+  transition: transform 0.3s ease;
+}
+
+.fail-card:hover .fail-icon-box {
+  transform: scale(1.1); /* بزرگ شدن آیکون هنگام هاور */
+}
+
+/* تایپوگرافی داخل کارت */
+.fail-card h3 {
+  color: #ededed;
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.fail-card p {
+  color: #b0b0b0;
+  font-size: 1.2rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* خط تزئینی قرمز که هنگام هاور پر می‌شود */
+.fail-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background-color: #c1121f;
+  transition: width 0.3s ease;
+}
+
+.fail-card:hover::after {
+  width: 100%;
+}
+
+/* مدیا کوئری برای موبایل (اختیاری - چون گرید خودش هندل میکنه) */
+@media (max-width: 768px) {
+  .fail-title {
+    font-size: 1.8rem;
+  }
+  .why-fail-section {
+    padding: 50px 0;
+  }
+}
+
+/* --- استایل بنر 70/30 --- */
+
+.showcase-banner {
+  margin: 0 2rem;
+  padding: 60px 0;
+  background-color: #121212;
+  overflow: hidden; /* جلوگیری از اسکرول افقی */
+}
+
+/* کانتینر تمام عرض با کمی فاصله */
+.container-fluid {
+  width: 95%;
+  max-width: 140rem;
+  margin: 0 auto;
+}
+
+/* گرید بندی اصلی */
+.showcase-grid {
+  display: grid;
+  grid-template-columns: 7fr 3fr; /* تقسیم فضا به 70 درصد و 30 درصد */
+  gap: 0; /* چسبیده به هم یا با فاصله کم */
+  background-color: #1e1e1e; /* رنگ زمینه باکس متن */
+  border-radius: 20px;
+  overflow: hidden; /* گرد کردن گوشه‌ها */
+  border: 1px solid #333;
+}
+
+/* تنظیمات تصویر */
+.showcase-image {
+  position: relative;
+  height: 500px; /* ارتفاع ثابت برای نظم */
+  overflow: hidden;
+}
+
+.showcase-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* پر کردن فضا بدون دفرمه شدن عکس */
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+/* افکت زوم آرام روی عکس هنگام هاور */
+.showcase-grid:hover .showcase-image img {
+  transform: scale(1.05);
+}
+
+/* سایه روی عکس برای جداسازی بهتر */
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(18, 18, 18, 1) 0%,
+    rgba(0, 0, 0, 0) 20%
+  );
+  /* این گرادینت باعث میشه مرز بین عکس و متن نرم بشه */
+}
+
+/* تنظیمات بخش متن */
+.showcase-content {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* عمودی وسط چین */
+  align-items: flex-start; /* افقی راست چین (در RTL) */
+  z-index: 2;
+}
+
+/* بج (Badge) بالای تایتل */
+.badge-red {
+  background-color: rgba(193, 18, 31, 0.2);
+  color: #c1121f;
+  padding: 5px 12px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+  border: 1px solid #c1121f;
+}
+
+.showcase-content h2 {
+  font-size: 2rem;
+  color: #c1121f; /* قرمز */
+  line-height: 1.3;
+  margin-bottom: 20px;
+  font-weight: 900;
+}
+
+.text-white {
+  color: #fff;
+}
+
+.showcase-content p {
+  color: #d7d6d6;
+  font-size: 1.3rem;
+  line-height: 1.8;
+  margin-bottom: 2.1rem;
+  text-align: justify;
+}
+
+/* دکمه اختصاصی این بخش */
+.btn-outline {
+  display: inline-block;
+  padding: 12px 30px;
+  border: 2px solid #c1121f;
+  color: #ededed;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  background-color: #c1121f;
+  color: white;
+  box-shadow: 0 5px 15px rgba(193, 18, 31, 0.4);
+}
+
+/* ریسپانسیو (موبایل و تبلت) */
+@media (max-width: 992px) {
+  .showcase-grid {
+    grid-template-columns: 1fr; /* تبدیل به تک ستون */
+    grid-template-rows: auto auto;
+  }
+
+  .showcase-image {
+    height: 300px; /* ارتفاع کمتر در موبایل */
+  }
+
+  .image-overlay {
+    background: linear-gradient(
+      to top,
+      rgba(30, 30, 30, 1) 0%,
+      rgba(0, 0, 0, 0) 20%
+    );
+  }
+
+  .showcase-content {
+    padding: 30px 20px;
+    align-items: center; /* وسط چین در موبایل */
+    text-align: center;
+  }
+
+  .showcase-content p {
+    text-align: center;
+  }
+}
+
+/* --- استایل سکشن مشخصات فنی (گرید) --- */
+
+.tech-grid-section {
+  padding: 8rem 0;
+  margin: 0 2rem;
+  background-color: #121212; /* پس زمینه مشکی مات */
+}
+
+/* تیتر سکشن */
+.section-title-box {
+  text-align: center;
+  margin-bottom: 3.2rem;
+}
+.section-title-box h2 {
+  color: #fff;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+.highlight-text {
+  color: #c1121f;
+  position: relative;
+  display: inline-block;
+}
+/* خط زیر تیتر قرمز */
+.highlight-text::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: #c1121f;
+}
+
+/* گرید اصلی */
+.tech-grid-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* دو ستون در دسکتاپ */
+  gap: 30px;
+}
+
+/* استایل هر کارت */
+.tech-card {
+  background: #1e1e1e; /* رنگ کارت */
+  border: 1px solid #454242;
+  border-radius: 3.3rem; /* گوشه‌های کمی گرد */
+  padding: 40px 30px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+
+/* افکت هاور روی کارت */
+.tech-card:hover {
+  transform: translateY(-7px);
+  border-color: #c1121f; /* قرمز شدن دور کارت */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* عدد بزرگ پس‌زمینه (مثل 01) */
+.card-bg-number {
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  font-size: 6rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.03); /* خیلی محو */
+  z-index: -1;
+  font-family: sans-serif; /* فونت انگلیسی برای اعداد بهتر است */
+  transition: 0.3s;
+}
+
+/* وقتی موس میره روی کارت، عدد کمی پررنگ‌تر بشه */
+.tech-card:hover .card-bg-number {
+  color: rgba(193, 18, 31, 0.1); /* قرمز محو */
+  transform: scale(1.1);
+}
+
+/* آیکون باکس */
+.card-icon {
+  width: 70px;
+  height: 70px;
+  background-color: #252525;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+  color: #c1121f; /* رنگ آیکون */
+  border: 1px solid #333;
+  transition: 0.3s;
+}
+
+.tech-card:hover .card-icon {
+  background-color: #c1121f;
+  color: #fff;
+  border-color: #c1121f;
+}
+
+/* متن‌ها */
+.tech-card h3 {
+  font-size: 1.4rem;
+  color: #ededed;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.tech-card p {
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: #b0b0b0;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ریسپانسیو برای موبایل */
+@media (max-width: 768px) {
+  .tech-grid-container {
+    grid-template-columns: 1fr; /* تبدیل به تک ستون */
+  }
+
+  .section-title-box h2 {
+    font-size: 1.8rem;
+  }
+
+  .tech-card {
+    padding: 30px 20px;
+  }
+}
+
+/* --- استایل سکشن مینیمال (Compact Style) --- */
+
+.minimal-testimonial-section {
+  padding: 6rem 2rem;
+  margin-top: 3rem;
+  background: #131111;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  overflow: hidden; /* جلوگیری از اسکرول افقی */
+}
+
+/* کانتینر اصلی کارت */
+.testimonial-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  min-height: 400px; /* حداقل ارتفاع برای جلوگیری از پرش */
+  background: linear-gradient(145deg, #0a0a0ac6 40%, #3801019f 100%);
+  border-radius: 3rem;
+  padding: 0;
+  box-shadow: 0 20px 50px rgba(32, 27, 27, 0.5);
+  display: grid; /* استفاده از گرید برای روی هم انداختن اسلایدها */
+  grid-template-columns: 1fr;
+  border: 1px solid #434343;
+}
+
+/* دایره تزئینی قرمز پشت عکس */
+.deco-circle {
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(
+    circle,
+    rgba(193, 18, 31, 0.4) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+  border-radius: 50%;
+  z-index: 0;
+}
+
+/* استایل هر اسلاید */
+.t-slide {
+  grid-area: 1 / 1; /* تمام اسلایدها روی هم در یک خانه گرید */
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none; /* اسلاید مخفی کلیک نشود */
+  transition: all 0.6s ease;
+  padding: 40px;
+  gap: 40px;
+  z-index: 1;
+}
+
+/* اسلاید فعال */
+.active-t-slide {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* بخش عکس (چپ) */
+.t-image-box {
+  flex: 0 0 35%; /* عرض ثابت ۳۵ درصد */
+  position: relative;
+  opacity: 0;
+  transform: translateX(30px); /* انیمیشن ورود از راست */
+  transition: 0.6s ease 0.1s; /* با کمی تاخیر */
+}
+
+.active-t-slide .t-image-box {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.t-image-box img {
+  width: 100%;
+  aspect-ratio: 1/1; /* مربعی */
+  object-fit: cover;
+  border-radius: 15px;
+  border: 2px solid #333;
+  box-shadow: 10px 10px 0px rgba(193, 18, 31, 0.1); /* سایه فانتزی */
+}
+
+/* بخش متن (راست) */
+.t-content-box {
+  flex: 1;
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px); /* انیمیشن ورود از پایین */
+  transition: 0.6s ease 0.3s; /* با تاخیر بیشتر */
+}
+
+.active-t-slide .t-content-box {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* علامت نقل قول بزرگ */
+.big-quote {
+  font-family: serif;
+  font-size: 8rem;
+  color: rgba(202, 180, 180, 0.184);
+  position: absolute;
+  top: -60px;
+  right: -20px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.t-text {
+  color: #ccc;
+  font-size: 1.4rem;
+  line-height: 1.8;
+  margin-bottom: 4rem;
+  position: relative;
+  z-index: 2;
+}
+
+.t-author {
+  border-right: 3px solid #c1121f;
+  padding-right: 15px;
+}
+
+.t-author h4 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.t-author span {
+  color: #888;
+  font-size: 0.9rem;
+  display: block;
+  margin-top: 5px;
+}
+
+/* دکمه‌های کنترل */
+.t-controls {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.t-btn {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid #444;
+  color: #fff;
+  background: #c1121f;
+  border-color: #c1121f;
+  box-shadow: 0 0 10px #c1121f; /* درخشش دکمه */
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.t-btn:hover {
+  background: #ee7373;
+  color: #fff;
+  border-color: #c1121f;
+  box-shadow: 0 0 10px #c1121f; /* درخشش دکمه */
+}
+
+/* --- ریسپانسیو موبایل (کامپکت واقعی) --- */
+@media (max-width: 768px) {
+  .minimal-testimonial-section {
+    padding: 40px 20px;
+  }
+
+  .testimonial-wrapper {
+    min-height: auto;
+    padding-bottom: 20px; /* جا برای دکمه‌ها */
+  }
+
+  .t-slide {
+    flex-direction: column; /* زیر هم شدن */
+    padding: 30px 20px;
+    gap: 20px;
+    text-align: center; /* وسط چین */
+  }
+
+  .t-image-box {
+    flex: none;
+    width: 100px; /* عکس کوچک دایره‌ای */
+    margin: 0 auto;
+    transform: translateY(-20px); /* انیمیشن از بالا */
+  }
+
+  .t-image-box img {
+    border-radius: 50%; /* دایره‌ای شود */
+    box-shadow: none;
+    border-color: #c1121f;
+  }
+
+  .t-author {
+    border-right: none; /* حذف خط راست */
+    padding-right: 0;
+    border-bottom: 2px solid #c1121f; /* خط پایین */
+    padding-bottom: 15px;
+    display: inline-block;
+  }
+
+  .big-quote {
+    right: 50%;
+    transform: translateX(50%);
+    top: -40px;
+    font-size: 6rem;
+  }
+
+  .t-controls {
+    position: relative; /* از حالت شناور دربیاید */
+    bottom: 0;
+    left: 0;
+    justify-content: center;
+    margin-top: 10px;
+    width: 100%;
+  }
+}
+
+/* --- استایل ماشین حساب درآمد --- */
+
+.profit-calculator-section {
+  padding: 7rem 2rem;
+  margin-top: 10rem;
+  background-color: #121212;
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    rgba(20, 20, 20, 1),
+    #000
+  );
+}
+
+.calculator-box {
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 20px;
+  padding: 5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+/* خط نوری بالای باکس */
+.calculator-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #1e1e1e, #c1121f, #1e1e1e);
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+/* --- استایل ورودی‌ها --- */
+.input-group {
+  margin-bottom: 30px;
+}
+
+.input-group label {
+  display: block;
+  color: #ccc;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+}
+
+.highlight-val {
+  color: #c1121f;
+  font-weight: bold;
+  font-size: 1.4rem;
+}
+
+/* اسلایدر سفارشی (Range Slider) */
+.range-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 10px;
+  background: #333;
+  border-radius: 5px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 25px;
+  height: 25px;
+  background: #c1121f;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(193, 18, 31, 0.8);
+  margin-top: -8px; /* تراز کردن */
+}
+
+/* برای فایرفاکس */
+.range-slider::-moz-range-track {
+  width: 100%;
+  height: 10px;
+  background: #333;
+  border-radius: 5px;
+}
+.range-slider::-moz-range-thumb {
+  width: 25px;
+  height: 25px;
+  background: #c1121f;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  color: #666;
+  font-size: 0.8rem;
+  margin-top: 10px;
+}
+
+/* ورودی متنی قیمت */
+.price-input-wrapper {
+  position: relative;
+}
+
+.text-input {
+  width: 100%;
+  padding: 15px;
+  background-color: #121212;
+  border: 1px solid #444;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1.2rem;
+  font-family: inherit; /* فونت وزیر */
+  text-align: left;
+  direction: ltr; /* اعداد انگلیسی تایپ شوند */
+}
+
+.text-input:focus {
+  border-color: #c1121f;
+  outline: none;
+}
+
+.input-hint {
+  color: #c5bdbd;
+  font-size: 1rem;
+  margin-top: 1rem;
+}
+
+/* --- استایل نتایج --- */
+.calc-results {
+  background-color: #151515;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  border: 1px dashed #333;
+}
+
+.result-row {
+  margin-bottom: 20px;
+}
+
+.result-row span {
+  display: block;
+  color: #909090;
+  margin-bottom: 5px;
+  font-size: 1.4rem;
+}
+.section-subtitle {
+  justify-self: center;
+  text-align: center;
+  line-height: 1.3;
+  margin-bottom: 20px;
+  color: #b4b4b4;
+}
+.text-center h2 {
+  margin-bottom: 1rem;
+}
+.result-value {
+  color: #e4e4e4;
+  font-weight: 900;
+}
+#dailyResult {
+  color: #d3d3d3;
+}
+#monthlyResult {
+  color: rgb(71, 190, 71);
+  font-weight: 900;
+  text-shadow: 0px 0px 9px rgb(102, 209, 102);
+}
+
+.result-value small {
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #888;
+}
+
+.result-divider {
+  height: 1px;
+  background-color: #333;
+  margin: 20px 0;
+}
+
+.text-green-glow {
+  color: #4caf50;
+  font-size: 2.5rem;
+  text-shadow: 0 0 20px rgba(76, 175, 80, 0.3);
+}
+
+.calc-note {
+  background-color: rgba(149, 255, 0, 0.05);
+  color: #e0e0e0;
+  font-size: 1rem;
+  line-height: 1.5;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.btn-calc-cta {
+  display: block;
+  text-decoration: none;
+  width: 100%;
+  background-color: #c1121f;
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.btn-calc-cta:hover {
+  background-color: #fff;
+  color: #c1121f;
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+  .calc-grid {
+    grid-template-columns: 1fr; /* تک ستون */
+    gap: 0.2rem;
+    padding: 2rem 1rem;
+  }
+
+  .calculator-box {
+    padding: 20px;
+  }
+
+  .text-green-glow {
+    font-size: 2rem;
+  }
+}
+/* --- استایل بنر ضمانت پریمیوم --- */
+
+.warranty-banner-premium {
+  padding: 7rem 3rem;
+  margin: 5rem 2rem 5rem 2rem;
+  max-width: 80%;
+  justify-self: center;
+  justify-items: center;
+  /* پس‌زمینه دارک با بافت نقطه‌ای */
+  background-color: #0a0a0a;
+  background-image: radial-gradient(#333333 1px, transparent 1px);
+  background-size: 20px 20px;
+  position: relative;
+  border-radius: 3rem;
+  overflow: hidden;
+  border-top: 1px solid #222;
+  border-bottom: 1px solid #222;
+}
+
+/* نور قرمز محو در پس زمینه */
+.warranty-banner-premium::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -20%;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(
+    circle,
+    rgba(193, 18, 31, 0.15) 0%,
+    transparent 70%
+  );
+  z-index: 0;
+}
+
+.wb-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* --- استایل متون --- */
+.wb-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 215, 0, 0.1); /* پس زمینه طلایی خیلی کمرنگ */
+  color: #ffd700; /* رنگ طلایی */
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  margin-bottom: 20px;
+}
+
+.wb-title {
+  color: #fff;
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 1.3rem;
+  line-height: 1.3;
+}
+
+.text-gold {
+  color: #ffd700;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.wb-desc {
+  color: #bbb;
+  font-size: 1.2rem;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  max-width: 90%;
+}
+
+.wb-features {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 35px;
+}
+
+.wb-features li {
+  color: #e0e0e0;
+  margin-bottom: 12px;
+  font-size: 1.08rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* دکمه شیشه‌ای */
+.wb-btn {
+  display: inline-block;
+  padding: 14px 35px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+  backdrop-filter: blur(5px);
+}
+
+.wb-btn:hover {
+  background: #ffd700;
+  color: #000;
+  border-color: #ffd700;
+  box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+}
+
+/* --- استایل کارت سه بعدی (جادوی CSS) --- */
+.wb-visual {
+  perspective: 1000px; /* ایجاد عمق سه بعدی */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.warranty-card {
+  width: 380px;
+  height: 240px;
+  /* گرادینت فلزی مشکی و خاکستری */
+  background: linear-gradient(135deg, #2b2b2b 0%, #1a1a1a 100%);
+  border-radius: 20px;
+  position: relative;
+  padding: 2.4rem;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    /* سایه سیاه */ inset 0 0 0 2px rgba(255, 215, 0, 0.5); /* خط طلایی دور کارت */
+
+  /* انیمیشن شناور */
+  transform-style: preserve-3d;
+  animation: float-card 5s ease-in-out infinite;
+}
+
+/* چیپ کارت هوشمند */
+.card-chip {
+  width: 50px;
+  height: 35px;
+  background: linear-gradient(135deg, #d4af37 0%, #f9d976 100%);
+  border-radius: 6px;
+  display: block;
+  margin-top: 10px;
+  position: relative;
+  overflow: hidden;
+}
+.card-chip::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.2);
+}
+.card-chip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  width: 1px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* درخشش روی کارت */
+.card-shine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    125deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.05) 45%,
+    transparent 50%
+  );
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 20px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 30px;
+}
+
+.brand-logo {
+  font-weight: 900;
+  letter-spacing: 2px;
+  font-size: 1.2rem;
+  color: #ddd;
+}
+
+.card-body h3 {
+  color: #ffd700; /* طلایی */
+  margin: 0;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.card-body p {
+  color: #888;
+  font-size: 0.9rem;
+  margin: 5px 0 0 0;
+}
+
+.card-footer {
+  position: absolute;
+  bottom: 25px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.card-number {
+  font-family: monospace;
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  color: #ccc;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.card-valid {
+  font-size: 0.6rem;
+  color: #888;
+}
+
+/* سایه زیر کارت */
+.card-shadow {
+  width: 300px;
+  height: 20px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.6) 0%,
+    transparent 70%
+  );
+  margin-top: 40px;
+  border-radius: 50%;
+  animation: shadow-scale 5s ease-in-out infinite;
+}
+
+/* --- انیمیشن‌ها --- */
+@keyframes float-card {
+  0% {
+    transform: translateY(0) rotateY(-5deg) rotateX(5deg);
+  }
+  50% {
+    transform: translateY(-20px) rotateY(5deg) rotateX(-5deg);
+  }
+  100% {
+    transform: translateY(0) rotateY(-5deg) rotateX(5deg);
+  }
+}
+
+@keyframes shadow-scale {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(0.8);
+    opacity: 0.3;
+  }
+}
+
+/* --- رسپانسیو موبایل --- */
+@media (max-width: 768px) {
+  .wb-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    text-align: center;
+    padding: 0;
+  }
+  
+  .wb-desc {
+    justify-self: center;
+  }
+
+  .wb-visual {
+    order: -3; /* کارت برود بالا */
+    margin-bottom: 0px;
+  }
+
+  .wb-features li {
+    justify-content: center;
+  }
+
+  .warranty-card {
+    max-width: 200px; /* کارت در موبایل کوچکتر */
+    height: 190px;
+  }
+
+  .card-number {
+    font-size: 1rem;
+  }
+  .card-body h3 {
+    font-size: 1.2rem;
+  }
+}
+
+/* --- استایل سکشن گارانتی و خدمات --- */
+
+.guarantee-section {
+  padding: 4rem 4rem;
+  margin-top: 10rem;
+  background-color: #0d0d0d; /* زمینه خیلی تیره */
+  position: relative;
+}
+
+.guarantee-header {
+  margin-bottom: 6px;
+  padding: 0 20px;
+}
+
+/* شبکه کارت‌ها */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* ۴ ستون در دسکتاپ */
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+/* استایل کارت خدمات */
+.service-card {
+  background-color: #161616;
+  border: 1px solid #333;
+  padding: 30px 20px;
+  border-radius: 12px;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* انیمیشن فنری */
+  position: relative;
+  overflow: hidden;
+}
+
+/* خط رنگی بالای کارت */
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #c1121f;
+  transform: scaleX(0); /* مخفی در حالت عادی */
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+/* افکت هاور */
+.service-card:hover {
+  transform: translateY(-10px);
+  background-color: #1e1e1e;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+  border-color: #444;
+}
+
+.service-card:hover::before {
+  transform: scaleX(1); /* نمایش خط قرمز */
+}
+
+/* آیکون */
+.icon-box {
+  width: 70px;
+  height: 70px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px auto;
+  color: #c1121f;
+  transition: 0.3s;
+}
+
+.service-card:hover .icon-box {
+  background-color: #c1121f;
+  color: #fff;
+  transform: rotateY(180deg); /* چرخش آیکون */
+}
+
+/* متن‌ها */
+.service-card h3 {
+  color: #fff;
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.service-card p {
+  color: #999;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* نوار اعتماد پایین */
+.trust-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.official-badge {
+  background-color: rgba(193, 18, 31, 0.1);
+  color: #ededed;
+  padding: 15px 30px;
+  border-radius: 50px;
+  border: 1px dashed #c1121f;
+  font-size: 1rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* --- ریسپانسیو --- */
+@media (max-width: 992px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr); /* تبلت: ۲ ستون */
+  }
+}
+
+@media (max-width: 576px) {
+  .services-grid {
+    grid-template-columns: 1fr; /* موبایل: ۱ ستون */
+    gap: 20px;
+  }
+
+  .official-badge {
+    font-size: 0.9rem;
+    padding: 10px 20px;
+    text-align: center;
+  }
+}
+
+/* --- استایل سوالات متداول (FAQ) --- */
+
+.faq-section {
+  padding: 4rem 2rem;
+  margin-top: 8rem;
+}
+
+.faq-header {
+  margin-bottom: 3rem;
+}
+
+.faq-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  margin-bottom: 15px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background-color: #161616;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+  border-color: #555;
+}
+
+/* دکمه سوال */
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 20px;
+  text-align: right; /* راست چین برای فارسی */
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-family: inherit;
+  transition: 0.3s;
+}
+
+.faq-question:hover {
+  color: #c1121f;
+}
+
+/* آیکون + و - */
+.faq-icon {
+  font-size: 1.5rem;
+  color: #c1121f;
+  transition: transform 0.3s ease;
+}
+
+/* جواب (مخفی در حالت عادی) */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+  background-color: #121212;
+  padding: 0 20px; /* پدینگ بالا پایین صفر */
+}
+
+.faq-answer p {
+  color: #b0b0b0;
+  line-height: 1.8;
+  margin: 20px 0; /* فاصله متن از بالا و پایین */
+  font-size: 1.1rem;
+}
+
+/* کلاس فعال (وقتی باز می‌شود) */
+.faq-item.active {
+  border-color: #c1121f;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.faq-item.active .faq-icon {
+  transform: rotate(45deg); /* تبدیل + به ضربدر */
+}
+
+.faq-item.active .faq-question {
+  color: #c1121f;
+  background-color: rgba(193, 18, 31, 0.05);
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+  .faq-question {
+    font-size: 1.2rem;
+    padding: 15px;
+  }
+}
+
+/* --- تنظیمات کلی فوتر --- */
+.pro-footer {
+  background-color: #0b0b0b;
+  border-top: 4px solid #c1121f;
+  padding: 5rem 7rem; /* پدینگ استاندارد بالا/پایین */
+  color: #cccccc;
+  margin-top: 9rem;
+  font-size: 1rem; /* سایز پایه متن */
+  line-height: 1.6;
+}
+
+/* سیستم گرید بندی استاندارد */
+.footer-grid {
+  display: grid;
+  /* تقسیم عرض: ستون اول 1.2، وسط 0.8، فرم 1 */
+  grid-template-columns: 1.2fr 0.8fr 1fr;
+  gap: 3rem; /* فاصله استاندارد بین ستون‌ها */
+  margin-bottom: 3rem;
+  align-items: start; /* تراز از بالا */
+}
+
+/* تایتل‌ها */
+.footer-heading {
+  color: #ffffff;
+  font-size: 1.25rem; /* معادل 20px */
+  font-weight: 800;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #333; /* خط زیر تایتل */
+  display: inline-block;
+  min-width: 150px;
+}
+
+/* --- ستون ۱: اطلاعات تماس --- */
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.c-icon {
+  font-size: 1.4rem;
+  color: #c1121f;
+  margin-top: 2px; /* تراز دقیق با خط اول متن */
+}
+
+.address-box p {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.7;
+}
+
+/* باکس موبایل ویژه */
+.mobile-box {
+  background: linear-gradient(90deg, #1a1a1a, #111);
+  border: 1px dashed #c1121f;
+  border-radius: 10px;
+  padding: 15px 20px;
+  align-items: center;
+  justify-content: space-between; /* آیکون و متن دو طرف */
+}
+
+.mobile-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-number {
+  color: #fff;
+  font-size: 1.5rem; /* درشت و خوانا */
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-decoration: none;
+  font-family: sans-serif; /* اعداد انگلیسی */
+}
+
+.mobile-content .badge {
+  font-size: 1.2rem;
+  color: #c1121f;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.mobile-icon {
+  font-size: 2rem;
+  margin: 0;
+}
+
+/* تلفن‌های ثابت */
+.phones-list {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.phones-list a {
+  color: #b0b0b0;
+  font-size: 1.4rem;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.phones-list a:hover {
+  color: #fff;
+}
+.sep {
+  color: #444;
+}
+
+/* سوشال مدیا */
+.social-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.social-btn {
+  width: 28px;
+  height: 28px;
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 5rem;
+  justify-content: center;
+  color: #888;
+  transition: all 0.3s ease;
+}
+
+.social-btn:hover {
+  background-color: #c1121f;
+  border-color: #c1121f;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* --- ستون ۲: لینک‌ها --- */
+.link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.link-list li {
+  margin-bottom: 12px;
+  border-bottom: 1px solid #1a1a1a; /* خط محو زیر هر لینک */
+  padding-bottom: 12px;
+}
+
+.link-list li:last-child {
+  border: none;
+}
+
+.link-list a {
+  color: #aaa;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: 0.3s;
+  display: block;
+}
+
+.link-list a:hover {
+  color: #fff;
+  padding-right: 8px; /* افکت حرکت به راست */
+  border-right: 2px solid #c1121f;
+}
+
+/* --- ستون ۳: فرم تماس --- */
+.form-wrapper {
+  background-color: #161616;
+  padding: 30px;
+  border-radius: 16px;
+  border: 1px solid #333;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.form-wrapper h4 {
+  color: #fff;
+  margin: 0 0 10px 0;
+  font-size: 1.3rem;
+}
+
+.form-wrapper p {
+  font-size: 1rem;
+  color: #888;
+  margin-bottom: 20px;
+}
+
+.input-group {
+  margin-bottom: 15px;
+}
+
+.form-wrapper input {
+  width: 100%;
+  font-family: "vazirmatn", sans-serif;
+  background-color: #0b0b0b;
+  border: 1px solid #333;
+  padding: 12px 15px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: 0.3s;
+}
+
+.form-wrapper input:focus {
+  border-color: #c1121f;
+  background-color: #000;
+}
+
+.submit-btn {
+  width: 100%;
+  font-family: "vazirmatn", sans-serif;
+  background-color: #c1121f;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  background-color: #a00f1a;
+  box-shadow: 0 5px 15px rgba(193, 18, 31, 0.3);
+}
+
+/* --- فوتر پایین --- */
+.footer-divider {
+  height: 1px;
+  background-color: #222;
+  margin-bottom: 30px;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1rem;
+  color: #666;
+}
+
+.text-white {
+  color: #fff;
+}
+
+.designer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.designer-name {
+  color: #999;
+  text-decoration: none;
+  font-weight: bold;
+  border-bottom: 1px solid transparent;
+  transition: 0.3s;
+}
+
+.designer-name:hover {
+  color: #ff6378;
+  text-shadow: 0px 0px 9px #e65e5e;
+}
+
+/* --- ریسپانسیو (موبایل و تبلت) --- */
+@media (max-width: 992px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr; /* دو ستون در تبلت */
+    gap: 40px;
+  }
+
+  .form-col {
+    grid-column: span 2; /* فرم کل عرض را بگیرد */
+  }
+}
+
+@media (max-width: 768px) {
+  .pro-footer {
+    padding: 5rem 2rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr; /* تک ستون در موبایل */
+    gap: 2rem;
+  }
+
+  .form-col {
+    grid-column: auto;
+  }
+
+  .footer-heading {
+    width: 100%; /* خط زیر تایتل کل عرض را بگیرد */
+  }
+
+  .phones-list {
+    flex-direction: column; /* تلفن‌ها زیر هم */
+    align-items: flex-start;
+  }
+  .sep {
+    display: none;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .mobile-box {
+    padding: 1rem; /* کمی جمع و جور تر */
+  }
+
+  .mobile-number {
+    font-size: 1.5rem;
+  }
+}
+
+/* --- استایل دکمه شناور پیام‌رسان بله --- */
+.floating-bale-btn {
+  position: fixed;
+  bottom: 25px;
+  left: 25px; /* قرارگیری در گوشه پایین سمت چپ در صفحات راست‌چین */
+  width: 55px;
+  height: 55px;
+  background-color: #1ca06c; /* رنگ سبز سازمانی پیام‌رسان بله */
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(28, 160, 108, 0.45);
+  z-index: 9999; /* تضمین نمایش روی سایر عناصر لایه پنهان */
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-decoration: none;
+}
+
+/* افکت پالس حلقه‌ای به رنگ سبز ملایم */
+.floating-bale-btn::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid #1ca06c;
+  top: 0;
+  left: 0;
+  animation: bale-wave-pulse 2s infinite ease-out;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.floating-bale-btn:hover {
+  background-color: #fff;
+  color: #1ca06c;
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
+}
+
+/* انیمیشن پالس دایره دور دکمه */
+@keyframes bale-wave-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+/* بهینه‌سازی ابعاد در صفحات نمایش کوچک تلفن همراه */
+@media (max-width: 480px) {
+  .floating-bale-btn {
+    bottom: 20px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+  }
+}

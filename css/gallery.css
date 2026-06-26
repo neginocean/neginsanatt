@@ -1,0 +1,225 @@
+/* --- استایل اختصاصی صفحه گالری ویدیو و نتایج مشتریان --- */
+
+/* هدر گالری */
+.gallery-header {
+  padding: 6rem 2rem 5rem 2rem;
+  background: linear-gradient(180deg, #161616 0%, #121212 100%);
+  border-bottom: 1px solid #222;
+  text-align: center;
+}
+.gallery-header-container h1 {
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 1.5rem;
+}
+.gallery-header-container p {
+  font-size: 1.35rem;
+  color: #aaa;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* تب‌های فیلتر گالری */
+.gallery-filter-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 4rem auto 2rem auto;
+  flex-wrap: wrap;
+  max-width: 800px;
+  padding: 0 2rem;
+}
+.gallery-tab {
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+.gallery-tab:hover, .gallery-tab.active {
+  background-color: #c1121f;
+  border-color: #c1121f;
+  box-shadow: 0 0 15px rgba(193, 18, 31, 0.4);
+}
+
+/* بخش اصلی کارت‌های گالری */
+.gallery-main-content {
+  padding: 2rem 2rem 8rem 2rem;
+  background-color: #121212;
+}
+.gallery-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 30px;
+}
+
+/* استایل هر کارت گالری */
+.gallery-card {
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+.gallery-card:hover {
+  transform: translateY(-5px);
+  border-color: #c1121f;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* تصویر شاخص ویدیو (کاور) */
+.video-thumb-wrapper {
+  position: relative;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background-color: #000;
+  cursor: pointer;
+}
+.video-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.75);
+  transition: transform 0.5s ease, filter 0.3s ease;
+}
+.gallery-card:hover .video-thumb-img {
+  transform: scale(1.03);
+  filter: brightness(0.6);
+}
+
+/* دکمه پلی دایره‌ای روی عکس */
+.thumb-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 55px;
+  height: 55px;
+  background-color: #c1121f;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(193, 18, 31, 0.6);
+  transition: all 0.3s ease;
+}
+.gallery-card:hover .thumb-play-btn {
+  transform: translate(-50%, -50%) scale(1.15);
+  background-color: #fff;
+  color: #c1121f;
+}
+
+/* بخش اطلاعات کارت */
+.gallery-card-body {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+.gallery-meta {
+  font-size: 0.95rem;
+  color: #c1121f;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.gallery-card-title {
+  font-size: 1.35rem;
+  color: #fff;
+  font-weight: bold;
+  line-height: 1.5;
+  margin-bottom: 15px;
+  min-height: 4.2rem;
+}
+.gallery-card-desc {
+  font-size: 1.15rem;
+  color: #999;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+/* جعبه نمایش مقایسه نتایج قبل و بعد */
+.results-comparison-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #161616;
+  border: 1px solid #2a2a2a;
+  padding: 12px 18px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+.results-comparison-box.single-stat {
+  justify-content: center;
+  gap: 10px;
+}
+.result-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.res-label {
+  font-size: 0.95rem;
+  color: #777;
+}
+.res-val {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+.res-val.bad {
+  color: #ec465a; /* قرمز ملایم هشدار */
+}
+.res-val.good {
+  color: #4caf50; /* سبز ملایم تایید */
+}
+.result-divider-arrow {
+  font-size: 1.4rem;
+  color: #444;
+}
+
+/* انیمیشن لود کارت‌ها بعد از فیلتر */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.gallery-card.fade-in {
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+  .gallery-header-container h1 {
+    font-size: 2.2rem;
+  }
+  .gallery-filter-tabs {
+    gap: 10px;
+    margin-top: 2.5rem;
+  }
+  .gallery-tab {
+    padding: 8px 18px;
+    font-size: 1.1rem;
+  }
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+    margin: 0 auto;
+  }
+}

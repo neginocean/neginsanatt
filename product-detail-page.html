@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/product-detail-page.css" />
+    <link rel="icon" type="image/png" href="img/logo-neginsanat.png" />
+    <title>جزئیات محصول | نگین صنعت - نمایندگی اتومک ترکیه</title>
+
+    
+  </head>
+  <body>
+    <!-- هدر سایت -->
+    <header>
+      <div class="nav-container">
+        <div class="logo">
+          <img src="img/logo-neginsanat.png" alt="لوگو نگین صنعت" width="55" height="40" style="max-width: 100%; height: auto; display: block" />
+        </div>
+        <nav id="menu">
+          <ul>
+            <li><a href="index.html">خانه</a></li>
+            <li><a href="products.html">محصولات</a></li>
+            <li><a href="index.html#video">نمونه‌کارها</a></li>
+            <li><a href="index.html#faq">سوالات متداول</a></li>
+            <li><a href="tel:09193914145" class="btn">تماس با ما</a></li>
+          </ul>
+        </nav>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- موقعیت‌یاب یا Breadcrumb -->
+    <section class="breadcrumb-section">
+      <div class="breadcrumb-container">
+        <a href="index.html">خانه</a> / <a href="products.html">محصولات اتومک</a> / <span id="breadcrumb-current" style="color: #fff;">جزئیات محصول</span>
+      </div>
+    </section>
+
+    <!-- کانتینر اصلی جزئیات محصول -->
+    <main class="detail-wrapper-section">
+      <div class="detail-grid">
+        
+        <!-- ستون سمت راست: تصویر محصول -->
+        <div class="detail-gallery">
+          <span class="detail-badge" id="product-badge">پرفروش ترین مدل</span>
+          <img src="" alt="" class="main-product-img" id="product-image" />
+        </div>
+
+        <!-- ستون سمت چپ: اطلاعات اصلی و دکمه‌های استعلام -->
+        <div class="detail-content">
+          <span class="detail-cat" id="product-cat">دسته بندی محصولات</span>
+          <h1 class="detail-title" id="product-title">نام محصول در حال بارگذاری...</h1>
+          <p class="detail-desc" id="product-desc">در حال دریافت توضیحات فنی و اجمالی پیرامون دستگاه تخصصی شستشوی کاتالیزور اتومک ترکیه از پایگاه اطلاعاتی شرکت نگین صنعت...</p>
+          
+          <!-- باکس استعلام قیمت به صورت تلفنی -->
+          <div class="detail-cta-box">
+            <span class="detail-price-title">وضعیت قیمت و موجودی در انبار:</span>
+            <span class="detail-price-val">تماس جهت استعلام قیمت 📞</span>
+            
+            <div class="detail-buttons-row">
+              <a href="tel:09193914145" class="btn-call">📞 استعلام تلفنی و خرید سریع</a>
+              <a href="index.html#call-us" class="btn-catalog">درخواست کاتالوگ فنی</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- تب‌های پایینی برای اطلاعات عمیق‌تر -->
+      <div class="tabs-section">
+        <div class="tabs-nav">
+          <button class="tab-btn active" onclick="openTab(event, 'tech-specs')">مشخصات فنی</button>
+          <button class="tab-btn" onclick="openTab(event, 'advantages')">ویژگی‌های برجسته</button>
+          <button class="tab-btn" onclick="openTab(event, 'package-contents')">محتویات پکیج همراه</button>
+        </div>
+
+        <!-- تب ۱: جدول مشخصات -->
+        <div id="tech-specs" class="tab-pane active">
+          <table class="specs-table" id="specs-table-body">
+            <!-- به صورت پویا با جاوااسکریپت پر می‌شود -->
+          </table>
+        </div>
+
+        <!-- تب ۲: ویژگی‌ها -->
+        <div id="advantages" class="tab-pane">
+          <ul class="detail-list" id="advantages-list">
+            <!-- به صورت پویا پر می‌شود -->
+          </ul>
+        </div>
+
+        <!-- تب ۳: متعلقات -->
+        <div id="package-contents" class="tab-pane">
+          <ul class="detail-list" id="contents-list">
+            <!-- به صورت پویا پر می‌شود -->
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <!-- فوتر سایت -->
+    <footer class="pro-footer" dir="rtl">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col contact-col">
+            <h3 class="footer-heading">راه‌های ارتباطی</h3>
+            <div class="contact-item address-box">
+              <span class="c-icon">📍</span>
+              <p>تهران، میدان آزادی، بزرگراه لشگری، خیابان بیمه سوم، پلاک ۲۵، ساختمان مرکزی اتومک</p>
+            </div>
+            <div class="contact-item mobile-box">
+              <div class="mobile-content">
+                <span class="badge">پاسخگویی فوری</span>
+                <a href="tel:09193914145" class="mobile-number">0919-391-4145</a>
+              </div>
+              <span class="c-icon mobile-icon">📱</span>
+            </div>
+          </div>
+          <div class="footer-col links-col">
+            <h3 class="footer-heading">دسترسی سریع</h3>
+            <ul class="link-list">
+              <li><a href="index.html">صفحه اصلی لندینگ</a></li>
+              <li><a href="products.html">لیست کلی محصولات</a></li>
+              <li><a href="index.html#faq">سوالات متداول (FAQ)</a></li>
+              <li><a href="index.html#profit-calc">محاسبه سود و درآمد</a></li>
+            </ul>
+          </div>
+          <div class="footer-col form-col">
+            <div class="form-wrapper">
+              <h4>مشاوره فنی خرید محصول</h4>
+              <p>جهت کسب اطلاعات بیشتر پیرامون دستگاه، شماره خود را وارد کنید.</p>
+              <form onsubmit="event.preventDefault()">
+                <div class="input-group">
+                  <input type="text" placeholder="نام و نام خانوادگی" required />
+                </div>
+                <div class="input-group">
+                  <input type="tel" placeholder="شماره تماس" required />
+                </div>
+                <button type="submit" class="submit-btn">ثبت درخواست ارتباط</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-bottom">
+          <p class="copyright">© ۱۴۰۳ تمامی حقوق متعلق به <strong class="text-white">گروه صنعتی اتومک</strong> می‌باشد.</p>
+          <div class="designer">
+            <span>طراحی و توسعه با 💗 توسط: </span>
+            <a href="#" target="_blank" class="designer-name">Negin Khanmohammadi</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // دیتابیس لوکال محصولات
+      const productsData = {
+        am1000: {
+          title: "دستگاه شستشوی کاتالیزور اتومک AM-1000 (تک‌فاز)",
+          category: "دستگاه‌های کاتالیزور شور",
+          image: "img/automec-catalyst-washer.webp",
+          badge: "پرفروش ترین مدل سواری",
+          shortDesc: "دستگاه شستشوی کاتالیزور پرتابل مدل AM-1000 اتومک، ایده‌آل‌ترین گزینه برای تعمیرگاه‌ها و کلینیک‌های خدمات خودرویی به منظور پاک‌سازی کامل دوده، ذرات کربن چسبیده و بازگرداندن راندمان کاتالیزور خودروهای سواری به کارایی ۹۵ درصدی کارخانه است.",
+          specs: [
+            { name: "برق مصرفی", val: "۲۲۰ ولت تک‌فاز شهری" },
+            { name: "توان راکتور گرمایشی", val: "۳۶۰۰ وات صنعتی" },
+            { name: "سیستم پاشش", val: "پالس معکوس هوشمند تحت کنترل برد" },
+            { name: "وزن خالص دستگاه", val: "۴۵ کیلوگرم" },
+            { name: "ظرفیت مخزن سیال", val: "۱۵ لیتر" },
+            { name: "سیستم انتقال", val: "۴ چرخ صنعتی با قفل مهارکننده" }
+          ],
+          advantages: [
+            "طراحی فشرده و پرتابل جهت استفاده راحت در کنار جک یا چال‌سرویس.",
+            "راه‌اندازی فوق‌العاده سریع با کمترین نیاز به لوله‌کشی و نصب ثابت.",
+            "برد الکترونیکی هوشمند جهت پایش دقیق دما و قطع خودکار در مواقع اضطراری.",
+            "سیستم حرارتی پیشرفته که دمای سیال را در کمتر از ۳ دقیقه بالا می‌برد."
+          ],
+          contents: [
+            "دستگاه شستشوی کاتالیزور پرتابل اتومک مدل AM-1000",
+            "کیت ۳ عددی آداپتورهای برنجی تراش‌خورده اتصال سنسور اکسیژن",
+            "شیلنگ صنعتی فشار بالا با تحمل دمای حرارتی فوق‌العاده",
+            "۵ لیتر مایع شستشوی نانو اتومک به عنوان هدیه اولیه",
+            "دفترچه کامل راهنمای راه‌اندازی و کارت گارانتی طلایی ۱۲ ماهه"
+          ]
+        },
+        am3000: {
+          title: "دستگاه کاتالیزور شور اتومک مدل AM-3000 Heavy Duty",
+          category: "دستگاه‌های کاتالیزور شور",
+          image: "img/catalyst-washing-fidelity.webp",
+          badge: "مدل فوق صنعتی کارگاهی",
+          shortDesc: "مدل تمام استیل AM-3000 برای حجم کار بالا، تعمیرگاه‌های شلوغ و اتوسرویس‌هایی که خدمات گسترده‌ای روی خودروهای شاسی‌بلند (SUV)، توربوشارژ و باری سبک ارائه می‌دهند طراحی شده است. مجهز بودن به کمپرسور داخلی، قدرت شستشو و خشک‌کن اگزوز را دوچندان می‌کند.",
+          specs: [
+            { name: "برق مصرفی", val: "تک‌فاز شهری / سه فاز صنعتی (قابل سفارش)" },
+            { name: "توان راکتور گرمایشی", val: "۴۸۰۰ وات فوق پرقدرت" },
+            { name: "سیستم پاشش", val: "پاشش هیدرودینامیک چندمرحله‌ای با پالس ضربه‌ای" },
+            { name: "سیستم باد", val: "کمپرسور داخلی داخلی مجهز به خروجی باد" },
+            { name: "ظرفیت مخزن سیال", val: "۲۵ لیتر دوجداره استیل" },
+            { name: "گیج فشار سنج", val: "نمایشگر آنالوگ و دیجیتال فشار اگزوز (Back Pressure)" }
+          ],
+          advantages: [
+            "بدنه تمام استیل دوجداره با بالاترین استانداردهای ضد خوردگی مواد شوینده.",
+            "پمپ با دبی بسیار بالا جهت پاک‌سازی سریع‌تر شبکه‌های سرامیکی بزرگ.",
+            "مجهز به سیستم تخلیه آب و رطوبت‌گیری کامل مسیر اگزوز پس از انجام مراحل شستشو.",
+            "سیستم دوگانه پالس معکوس و ضربه‌ای برای گرفتگی‌های فوق‌العاده سخت کلوخه شده."
+          ],
+          contents: [
+            "دستگاه کاتالیزور شور اتومک مدل AM-3000",
+            "کیت کامل ۶ عددی آداپتورهای چندمنظوره اتصال اگزوز و سنسور",
+            "دو رشته شیلنگ فشار بالا مسلح به استیل هیدرولیک نسوز",
+            "۱۰ لیتر مواد شوینده غلیظ نانو اتومک ترکیه",
+            "جعبه ابزار نگهداری متعلقات و گارانتی تعویض قطعات"
+          ]
+        },
+        nano: {
+          title: "پکیج مایع شوینده نانو اتومک (دبه ۲۰ لیتری)",
+          category: "مواد نانو و مصرفی",
+          image: "img/A1-automec.webp",
+          badge: "فرمولاسیون غیر اسیدی ارگانیک",
+          shortDesc: "محلول غلیظ نانو شستشو اتومک با بهره‌گیری از تکنولوژی مواد شوینده ارگانیک، بدون تخریب فلزات گرانبهای به کار رفته در کاتالیزور (پلاتین، پالادیوم)، پیوندهای دوده‌های چرب و کربن‌های چسبیده به شبکه‌ها را باز کرده و با آب گرم تخلیه می‌کند.",
+          specs: [
+            { name: "حجم بسته‌بندی", val: "۲۰ لیتر متمرکز (امکان ترکیب ۱ به ۵ با آب گرم)" },
+            { name: "پایه مواد شوینده", val: "ترکیب نانو ارگانیک بدون گاز خروجی سمی" },
+            { name: "دمای عملکرد بهینه", val: "۶۰ الی ۸۵ درجه سانتی‌گراد" },
+            { name: "سازگاری سنسورها", val: "۱۰۰ درصد بدون آسیب به سنسورهای اکسیژن و توربو" },
+            { name: "ظرفیت کارکرد", val: "هر دبه مناسب برای شستشوی تضمینی ۲۰ تا ۲۵ خودرو" }
+          ],
+          advantages: [
+            "بر خلاف اسیدهای صنعتی، به هیچ عنوان ساختار سرامیکی داخل کاتالیزور را از بین نمی‌برد.",
+            "تولید گاز سمی در زمان برخورد با راکتور داغ دستگاه نمی‌کند.",
+            "تاثیر فوق‌العاده بالا در کاهش آنی آلایندگی و باز شدن نفس خودرو بلافاصله پس از تست.",
+            "ماندگاری بالا در شرایط دمایی کارگاهی بدون فساد در طول زمان."
+          ],
+          contents: [
+            "دبه ۲۰ لیتری غلیظ مایع شستشوی نانو اتومک",
+            "راهنمای نسبت‌های دقیق ترکیب برای گرفتگی‌های سطحی و عمیق",
+            "ضمانت‌نامه اصالت مواد ساخت کشور ترکیه"
+          ]
+        },
+        kit: {
+          title: "کیت کامل آداپتورهای برنجی اتصال سنسور اکسیژن",
+          category: "لوازم جانبی و کیت‌ها",
+          image: "img/hero.webp",
+          badge: "آلیاژ سنگین ارتقا یافته",
+          shortDesc: "مجموعه تبدیل‌ها و اتصالاتی که به شما اجازه می‌دهد خروجی دستگاه کاتالیزور شور را به‌صورت کاملاً آب‌بند و مطمئن، به رزوه سنسور اکسیژن اول یا دوم انواع خودروهای ساخت داخل، مونتاژی چینی و خودروهای وارداتی متصل کنید.",
+          specs: [
+            { name: "آلیاژ ساختاری", val: "برنج اکستروژن آب‌کاری شده بسیار مقاوم" },
+            { name: "تعداد رابط‌های موجود", val: "۴ عدد مبدل اصلی و تبدیل‌های رزوه ریز و درشت" },
+            { name: "تحمل فشار هیدرولیکی", val: "تا ۸ بار تست ایمن کاری" },
+            { name: "سازگاری رزوه‌ها", val: "استاندارد جهانی M18*1.5 و تبدیل خودروهای آلمانی و کره‌ای" }
+          ],
+          advantages: [
+            "جلوگیری کامل از آسیب دیدن و هرز رفتن رزوه‌های محل سنسور اکسیژن خودرو.",
+            "سیستم کوپلینگ برنجی اتصال سریع (کوئیک کانکت) بدون نیاز به آچارکشی سخت.",
+            "اورینگ‌ها و واشرهای آب‌بند تمام نسوز تفلون با دوام مادام‌العمر.",
+            "قابل استفاده روی کلیه کاتالیزور شورهای موجود در بازار."
+          ],
+          contents: [
+            "۴ عدد آداپتور رابط برنجی سنگین با سایزهای متنوع",
+            "۲ عدد کوپلر اتصال سریع شیلنگ خروجی",
+            "مجموعه واشرهای اورینگ اورجینال جایگزین",
+            "کیف نگهداری ضد ضربه زیپ‌دار با لوگوی اتومک"
+          ]
+        }
+      };
+
+      // تابع اصلی لود اطلاعات از روی آدرس مرورگر
+      function loadProductDetails() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id') || 'am1000'; // مقدار پیش‌فرض در صورت نبود پارامتر am1000 است
+        const product = productsData[productId];
+
+        if (product) {
+          // تغییر عناوین و تصاویر صفحه
+          document.title = `${product.title} | نگین صنعت`;
+          document.getElementById('breadcrumb-current').innerText = product.title;
+          document.getElementById('product-badge').innerText = product.badge;
+          document.getElementById('product-image').src = product.image;
+          document.getElementById('product-image').alt = product.title;
+          document.getElementById('product-cat').innerText = product.category;
+          document.getElementById('product-title').innerText = product.title;
+          document.getElementById('product-desc').innerText = product.shortDesc;
+
+          // پر کردن جدول مشخصات فنی
+          const specsTable = document.getElementById('specs-table-body');
+          specsTable.innerHTML = '';
+          product.specs.forEach(spec => {
+            const row = `<tr>
+              <td>${spec.name}</td>
+              <td>${spec.val}</td>
+            </tr>`;
+            specsTable.innerHTML += row;
+          });
+
+          // پر کردن ویژگی‌های برجسته
+          const advantagesList = document.getElementById('advantages-list');
+          advantagesList.innerHTML = '';
+          product.advantages.forEach(advantage => {
+            advantagesList.innerHTML += `<li>${advantage}</li>`;
+          });
+
+          // پر کردن محتویات پکیج
+          const contentsList = document.getElementById('contents-list');
+          contentsList.innerHTML = '';
+          product.contents.forEach(item => {
+            contentsList.innerHTML += `<li>${item}</li>`;
+          });
+        }
+      }
+
+      // عملکرد تب‌ها (سوییچ کردن مشخصات فنی، مزایا و متعلقات)
+      function openTab(evt, tabName) {
+        const tabpanes = document.querySelectorAll('.tab-pane');
+        tabpanes.forEach(pane => pane.classList.remove('active'));
+
+        const tabbtns = document.querySelectorAll('.tab-btn');
+        tabbtns.forEach(btn => btn.classList.remove('active'));
+
+        document.getElementById(tabName).classList.add('active');
+        evt.currentTarget.classList.add('active');
+      }
+
+      // منوی موبایل
+      const hamburger = document.getElementById("hamburger");
+      const menu = document.getElementById("menu");
+      if(hamburger && menu) {
+        hamburger.addEventListener("click", function () {
+          menu.classList.toggle("active");
+        });
+      }
+
+      // لود اولیه زمان باز شدن صفحه
+      window.onload = loadProductDetails;
+    </script>
+  </body>
+</html>
